@@ -3,7 +3,7 @@
 A personal finance tracker for students: record income and expenses, set a monthly spending limit and see where the money goes.
 CSE304 Human Computer Interface, Lab 8. Built with React Native, Expo SDK 58, Expo Router and TypeScript.
 
-**Live app:** https://LIVE_URL_PLACEHOLDER
+**Live app:** https://mahmoodkosrat.github.io/jzdan-app/
 
 ## Run it
 You need Node.js 22.18 or newer (the self-check runs TypeScript directly in Node).
