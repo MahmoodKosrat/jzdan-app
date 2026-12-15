@@ -198,14 +198,17 @@ export function IconTile({ category, size = 44 }: { category: string; size?: num
 export function TransactionRow({ tx, onDelete }: { tx: Tx; onDelete?: () => void }) {
   const { colors, fmt } = useStore();
   const income = tx.type === 'income';
+  const amount = <Text style={[type.bodyMedium, { color: income ? colors.success : colors.ink }]}>{fmt(income ? tx.amount : -tx.amount, income ? '+' : '')}</Text>;
   return (
     <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13, paddingRight: onDelete ? 4 : 13, borderRadius: radius.medium }}>
       <IconTile category={tx.category} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text numberOfLines={1} style={[type.bodyMedium, { color: colors.ink }]}>{tx.title}</Text>
         <Text numberOfLines={1} style={[type.small, { color: colors.muted }]}>{income ? 'Income' : tx.category} · {shortDate(tx.date)}</Text>
+        {/* With a delete button there is no room for the amount beside the title. */}
+        {onDelete && amount}
       </View>
-      <Text style={[type.bodyMedium, { color: income ? colors.success : colors.ink, flexShrink: 1, textAlign: 'right' }]}>{fmt(income ? tx.amount : -tx.amount, income ? '+' : '')}</Text>
+      {!onDelete && amount}
       {onDelete && (
         <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${tx.title}`} onPress={onDelete}
           style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? colors.primarySoft : 'transparent' })}>

@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# coursework evidence: contains peer evaluation material, keep it out of the public repo
+report-evidence/

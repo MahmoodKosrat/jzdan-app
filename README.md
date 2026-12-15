@@ -1,56 +1,44 @@
-# Welcome to your Expo app 👋
+# Jzdan
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A personal finance tracker for students: record income and expenses, set a monthly spending limit and see where the money goes.
+CSE304 Human Computer Interface, Lab 8. Built with React Native, Expo SDK 58, Expo Router and TypeScript.
 
-## Get started
+**Live app:** https://LIVE_URL_PLACEHOLDER
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
+You need Node.js 22.18 or newer (the self-check runs TypeScript directly in Node).
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Press `w` for the browser, or scan the QR code with Expo Go on a phone on the same Wi-Fi.
+The web build is configured for the `/jzdan-app` path (`experiments.baseUrl` in `app.json`), so the dev URL is http://localhost:8081/jzdan-app.
 
-### Other setup steps
+## Check it
+```bash
+npm run check   # money-logic self-check + TypeScript
+npx expo lint
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Build and deploy (GitHub Pages)
+```bash
+npx expo export -p web
+```
+Publish everything inside `dist/` to the `gh-pages` branch, plus a `404.html` (a copy of `index.html`, so refreshing an inner page works) and an empty `.nojekyll`.
 
-## Learn more
+## Where things live
+| Path | What it is |
+|---|---|
+| `src/app/` | One file per screen (Expo Router) |
+| `src/components/ui.tsx` | Reusable parts: buttons, fields, chips, cards, bottom nav, rows |
+| `src/constants/brand.ts` | Colours (light and dark), font, type scale, radii |
+| `src/data/calc.ts` | Totals, budget maths, validation, sample data |
+| `src/store/store.tsx` | App state, saved with AsyncStorage |
+| `BRIEF.md` | The Lab 8 brief: flows, screen mapping, rules |
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Notes
+- Data is stored only on the device (localStorage on web). Clearing site data restores the Figma sample data.
+- The app is scoped to the demo month, November 2026, like the prototype.
+- USD is a display option at a fixed demo rate (1 USD = 1,310 IQD). Amounts are entered in IQD.
