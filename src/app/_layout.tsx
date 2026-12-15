@@ -1,12 +1,25 @@
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
+import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { MAX_WIDTH } from '@/constants/brand';
 import { StoreProvider, useStore } from '@/store/store';
 
+const titles: Record<string, string> = {
+  "/dashboard": "Dashboard", "/add": "Add Transaction", "/saved": "Transaction saved",
+  "/history": "Transaction history", "/budget": "Monthly budget", "/budget-saved": "Budget saved",
+  "/stats": "Spending statistics", "/settings": "Settings",
+};
+
 function App() {
+  const path = usePathname();
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const t = setTimeout(() => { document.title = titles[path] ? titles[path] + " · Jzdan" : "Jzdan"; });
+    return () => clearTimeout(t);
+  }, [path]);
   const { colors, settings } = useStore();
   return (
     <View style={{ flex: 1, backgroundColor: colors.outside }}>
