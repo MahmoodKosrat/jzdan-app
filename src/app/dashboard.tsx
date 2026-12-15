@@ -3,23 +3,25 @@ import { CircleAlert } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 import { Button, Card, Screen, TransactionRow } from '@/components/ui';
 import { radius, type } from '@/constants/brand';
-import { MONTH, budgetInfo, filterTxs, totals } from '@/data/calc';
+import { budgetInfo, filterTxs, inMonth, monthLabel, monthName, monthOf, todayISO, totals } from '@/data/calc';
 import { useStore } from '@/store/store';
 
 export default function Dashboard() {
   const { colors, txs, budget, settings, fmt, storageError } = useStore();
-  const { income, spent, balance } = totals(txs);
+  const month = monthOf(todayISO());
+  const { balance } = totals(txs);
+  const { income, spent } = totals(inMonth(txs, month));
   const b = budgetInfo(spent, budget);
   const recent = filterTxs(txs, '', 'all').slice(0, 2);
   const notice = storageError
     ? 'Your browser is blocking storage, so changes will be lost on refresh. Allow site data and reload.'
-    : settings.notifications && b.percent >= 80
+    : settings.notifications && budget > 0 && b.percent >= 80
       ? b.over
-        ? `Budget reminder: you are ${fmt(-b.remaining)} over your November limit.`
-        : `Budget reminder: you have used ${b.percent}% of your November budget. ${fmt(b.remaining)} left.`
+        ? `Budget reminder: you are ${fmt(-b.remaining)} over your ${monthName(month)} limit.`
+        : `Budget reminder: you have used ${b.percent}% of your ${monthName(month)} budget. ${fmt(b.remaining)} left.`
       : null;
   return (
-    <Screen title="Dashboard" subtitle={`Your money overview · ${MONTH.label}`} tab="Home">
+    <Screen title="Dashboard" subtitle={`Your money overview · ${monthLabel(month)}`} tab="Home">
       <View style={{ backgroundColor: colors.primary, borderRadius: radius.large, padding: 20 }}>
         <Text style={[type.overline, { color: '#FFFFFF' }]}>Total balance</Text>
         <Text testID="balance" numberOfLines={1} adjustsFontSizeToFit style={[type.amount, { color: '#FFFFFF', marginTop: 12 }]}>{fmt(balance)}</Text>

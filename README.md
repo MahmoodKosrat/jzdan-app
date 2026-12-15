@@ -39,6 +39,6 @@ Publish everything inside `dist/` to the `gh-pages` branch, plus a `404.html` (a
 | `BRIEF.md` | The Lab 8 brief: flows, screen mapping, rules |
 
 ## Notes
-- Data is stored only on the device (localStorage on web). Clearing site data restores the Figma sample data.
-- The app is scoped to the demo month, November 2026, like the prototype.
-- USD is a display option at a fixed demo rate (1 USD = 1,310 IQD). Amounts are entered in IQD.
+- Data is stored only on the device (localStorage on web). A new user starts empty; **Settings → Load demo data** fills in the Figma sample data.
+- Dashboard figures are for the current month (the balance is all-time). Statistics and Budget can show any month.
+- Amounts are entered and shown in the selected currency and stored in IQD. USD uses a fixed demo rate (1 USD = 1,310 IQD).

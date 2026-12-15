@@ -21,7 +21,8 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
 }
 
 export default function SettingsScreen() {
-  const { colors, settings, setSettings } = useStore();
+  const { colors, settings, setSettings, txs, loadDemo } = useStore();
+  const [demoLoaded, setDemoLoaded] = useState(false);
   const [draft, setDraft] = useState(settings);
   const [saved, setSaved] = useState(false);
   const edit = (patch: Partial<typeof draft>) => { setSaved(false); setDraft({ ...draft, ...patch }); };
@@ -46,18 +47,26 @@ export default function SettingsScreen() {
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ flex: 1 }}>
-            <Text style={head}>Notifications</Text>
-            <Text style={[type.small, { color: colors.muted }]}>Budget reminder on Home from 80% used</Text>
+            <Text style={head}>Budget reminders</Text>
+            <Text style={[type.small, { color: colors.muted }]}>Shown on Home, inside the app, from 80% of your monthly limit</Text>
           </View>
-          <Toggle label="Notifications" on={draft.notifications} onChange={(notifications) => edit({ notifications })} />
+          <Toggle label="Budget reminders" on={draft.notifications} onChange={(notifications) => edit({ notifications })} />
         </View>
       </Card>
       <Text style={[type.small, { color: colors.muted, marginTop: 16 }]}>
-        USD amounts are shown at a fixed demo rate of 1 USD = 1,310 IQD. You always enter amounts in IQD.
+        You enter and see amounts in the currency you choose. USD uses a fixed demo rate of 1 USD = 1,310 IQD, not a live rate.
       </Text>
       <Button style={{ marginTop: 20 }} variant={saved ? 'saved' : 'primary'} label={saved ? 'Saved' : 'Save preferences'}
         onPress={() => { setSettings(draft); setSaved(true); }} />
       {saved && <Text role="status" style={[type.small, { color: colors.success, textAlign: 'center', marginTop: 12 }]}>Your preferences have been saved on this device.</Text>}
+      {txs.length === 0 && (
+        <View style={{ marginTop: 28 }}>
+          <Text style={[type.overline, { color: colors.muted, marginBottom: 12 }]}>Demonstration</Text>
+          <Text style={sub}>Fill the app with sample transactions for this month and a 500,000 IQD budget. You can delete them in Transactions.</Text>
+          <Button variant="secondary" label="Load demo data" onPress={() => { loadDemo(); setDemoLoaded(true); }} />
+        </View>
+      )}
+      {demoLoaded && txs.length > 0 && <Text role="status" style={[type.small, { color: colors.success, textAlign: 'center', marginTop: 16 }]}>Demo data loaded. Open Home to see it.</Text>}
     </Screen>
   );
 }

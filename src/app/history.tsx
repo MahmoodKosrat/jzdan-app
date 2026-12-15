@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Modal, Platform, Text, TextInput, View } from 'react-native';
 import { Button, Card, Chip, Screen, TransactionRow } from '@/components/ui';
 import { fonts, radius, type } from '@/constants/brand';
-import { MONTH, filterTxs, type Tx, type TxType } from '@/data/calc';
+import { filterTxs, monthLabel, monthOf, type Tx, type TxType } from '@/data/calc';
 import { useStore } from '@/store/store';
 
 const filters = [['all', 'All', 'Recent transactions'], ['expense', 'Expenses', 'Expenses'], ['income', 'Income', 'Income']] as const;
@@ -32,21 +32,25 @@ export default function History() {
           <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
             {filters.map(([v, label]) => <Chip key={v} label={label} selected={v === filter} onPress={() => setFilter(v)} />)}
           </View>
-          <Text style={[type.small, { color: colors.muted, marginTop: 16, marginBottom: 12 }]}>
-            {filters.find((f) => f[0] === filter)![2]} · {MONTH.label}
-          </Text>
-          <View style={{ gap: 12 }}>
-            {list.map((t) => <TransactionRow key={t.id} tx={t} onDelete={() => { setMessage(''); setDoomed(t); }} />)}
-          </View>
+          {[...new Set(list.map((t) => monthOf(t.date)))].map((month) => (
+            <View key={month}>
+              <Text style={[type.small, { color: colors.muted, marginTop: 16, marginBottom: 12 }]}>
+                {filters.find((f) => f[0] === filter)![2]} · {monthLabel(month)}
+              </Text>
+              <View style={{ gap: 12 }}>
+                {list.filter((t) => monthOf(t.date) === month).map((t) => <TransactionRow key={t.id} tx={t} onDelete={() => { setMessage(''); setDoomed(t); }} />)}
+              </View>
+            </View>
+          ))}
           <Button variant="secondary" label="Add transaction" style={{ marginTop: 16 }} onPress={add} />
         </>
       ) : (
         <View style={{ paddingTop: 52 }}>
           <View style={{ alignItems: 'center' }}>
             <Search size={88} color={colors.muted} strokeWidth={1} aria-hidden />
-            <Text accessibilityRole="header" style={[type.heading, { color: colors.ink, marginTop: 12 }]}>No transactions found</Text>
+            <Text accessibilityRole="header" style={[type.heading, { color: colors.ink, marginTop: 12 }]}>{txs.length ? 'No transactions found' : 'No transactions yet'}</Text>
             <Text style={[type.body, { color: colors.muted, textAlign: 'center', marginTop: 12, maxWidth: 290, lineHeight: 24 }]}>
-              {txs.length ? 'Try a different search, or clear your filters.' : 'You have no transactions yet. Add one to see it here.'}
+              {txs.length ? 'Try a different search, or clear your filters.' : 'Your income and expenses will appear here once you add them.'}
             </Text>
           </View>
           <View style={{ gap: 16, marginTop: 52 }}>

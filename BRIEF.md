@@ -32,8 +32,9 @@
 - Font: Inter 400 / 500 / 600 / 700. Icons: Lucide (ISC licence), the set used in Figma.
 - 20 px page padding, 16-24 px radii, 56 px buttons and inputs, taps at least 44 px.
 
-## Sample data (November 2026)
-Income 1,200,000 IQD, expenses 350,000 IQD, balance 850,000 IQD, budget 500,000 IQD.
+## Data
+A new user starts with no transactions and no budget. The Figma sample data is optional (Settings → Load demo data, dated in the current month):
+income 1,200,000 IQD, expenses 350,000 IQD, balance 850,000 IQD, budget 500,000 IQD.
 Food 140,000, Transport 85,000, Shopping 75,000, Bills 50,000.
 Every total is calculated from the transactions; none is stored.
 
@@ -41,7 +42,7 @@ Every total is calculated from the transactions; none is stored.
 1. Real keyboard typing in amount, note, search and budget fields.
 2. Delete a transaction, with a confirmation dialog.
 3. Statistics show the amount and the percentage for every category.
-4. Settings really change the app: currency display, light/dark theme, budget reminder.
+4. Settings really change the app: currency for input and display, light/dark theme, in-app budget reminders.
 5. Add an Electronics expense category.
 - Deferred: more currencies (euro, pound).
 

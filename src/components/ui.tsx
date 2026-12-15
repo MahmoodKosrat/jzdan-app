@@ -1,13 +1,13 @@
 import { router, type Href } from 'expo-router';
 import {
-  ArrowLeft, BarChart3, Briefcase, Bus, Check, CircleAlert, FileText, Gift, Home, List,
+  ArrowLeft, BarChart3, Briefcase, Bus, Check, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, CircleAlert, FileText, Gift, Home, List,
   ShoppingBag, SlidersHorizontal, Smartphone, Trash2, Utensils, Wallet, type LucideIcon,
 } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fonts, radius, type } from '@/constants/brand';
-import { shortDate, type Tx } from '@/data/calc';
+import { monthLabel, shiftMonth, shortDate, type Tx } from '@/data/calc';
 import { useStore } from '@/store/store';
 
 const icons: Record<string, LucideIcon> = {
@@ -172,6 +172,25 @@ export function Segmented<T extends string>({ options, value, onChange }: { opti
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+export function MonthNav({ month, onChange }: { month: string; onChange: (month: string) => void }) {
+  const { colors } = useStore();
+  const step = (label: string, by: number, Icon: LucideIcon) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => onChange(shiftMonth(month, by))}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.small, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? colors.primarySoft : 'transparent' })}>
+      <Icon size={22} color={colors.accent} />
+    </Pressable>
+  );
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', padding: 4, borderRadius: radius.medium, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}>
+      {step('Previous year', -12, ChevronsLeft)}
+      {step('Previous month', -1, ChevronLeft)}
+      <Text testID="month-label" aria-live="polite" style={[type.label, { flex: 1, textAlign: 'center', color: colors.ink }]}>{monthLabel(month)}</Text>
+      {step('Next month', 1, ChevronRight)}
+      {step('Next year', 12, ChevronsRight)}
     </View>
   );
 }
