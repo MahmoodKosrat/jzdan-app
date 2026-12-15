@@ -3,8 +3,8 @@ import {
   ArrowLeft, BarChart3, Briefcase, Bus, Check, CircleAlert, FileText, Gift, Home, List,
   ShoppingBag, SlidersHorizontal, Smartphone, Trash2, Utensils, Wallet, type LucideIcon,
 } from 'lucide-react-native';
-import { useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fonts, radius, type } from '@/constants/brand';
 import { shortDate, type Tx } from '@/data/calc';
@@ -221,11 +221,18 @@ export function TransactionRow({ tx, onDelete }: { tx: Tx; onDelete?: () => void
 
 export function SuccessBody({ title, rows }: { title: string; rows: [string, string][] }) {
   const { colors } = useStore();
+  // The Figma success indicator: the circle grows in and the tick appears.
+  const [t] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    Animated.timing(t, { toValue: 1, duration: 450, delay: 100, useNativeDriver: false }).start();
+  }, [t]);
   return (
     <View style={{ paddingTop: 60 }}>
-      <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: colors.successSoft, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
-        <Check size={32} color={colors.success} strokeWidth={2.5} />
-      </View>
+      <Animated.View style={{ transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }], width: 56, height: 56, borderRadius: 28, backgroundColor: colors.successSoft, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View style={{ opacity: t }}>
+          <Check size={32} color={colors.success} strokeWidth={2.5} />
+        </Animated.View>
+      </Animated.View>
       <Text accessibilityRole="header" aria-live="polite" style={[type.title, { color: colors.ink, textAlign: 'center', marginTop: 44, marginBottom: 20 }]}>{title}</Text>
       <Card style={{ gap: 16 }}>
         {rows.map(([k, v]) => (
