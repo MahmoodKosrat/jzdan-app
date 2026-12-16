@@ -1,12 +1,29 @@
 # Jzdan
 
 A personal finance tracker for students: record income and expenses, set a monthly spending limit and see where the money goes.
-CSE304 Human Computer Interface, Lab 8. Built with React Native, Expo SDK 58, Expo Router and TypeScript.
 
 **Live app:** https://mahmoodkosrat.github.io/jzdan-app/
 
-## Run it
-You need Node.js 22.18 or newer (the self-check runs TypeScript directly in Node).
+Built with React Native, Expo SDK 58, Expo Router and TypeScript, as coursework for CSE304 Human Computer Interface.
+
+## Features
+- Add income and expenses with a category, date and optional note
+- Search, filter and delete transactions
+- Set a monthly spending limit and see how much is left
+- Spending by category for any month, with amounts and percentages
+- In-app budget reminders from 80% of the limit
+- IQD or USD (fixed demo rate of 1 USD = 1,310 IQD), light or dark theme
+
+## Usage
+1. Tap **Add transaction** to record income or an expense.
+2. Open **Budget** to set a monthly limit.
+3. Open **Stats** to see spending by category, and **Transactions** for the full history.
+4. To try the app with sample data, open **Settings → Load demo data** (shown while there are no transactions).
+
+Data is stored only on your device (localStorage on the web). There is no account or server.
+
+## Installation
+You need Node.js 22.18 or newer.
 
 ```bash
 npm install
@@ -14,31 +31,22 @@ npx expo start
 ```
 
 Press `w` for the browser, or scan the QR code with Expo Go on a phone on the same Wi-Fi.
-The web build is configured for the `/jzdan-app` path (`experiments.baseUrl` in `app.json`), so the dev URL is http://localhost:8081/jzdan-app.
+The web build is served under `/jzdan-app` (`experiments.baseUrl` in `app.json`), so the local URL is http://localhost:8081/jzdan-app.
 
-## Check it
+## Development
 ```bash
-npm run check   # money-logic self-check + TypeScript
+npm run check   # money and date logic tests + TypeScript
 npx expo lint
+npx expo export -p web   # production web build in dist/
 ```
 
-## Build and deploy (GitHub Pages)
-```bash
-npx expo export -p web
-```
-Publish everything inside `dist/` to the `gh-pages` branch, plus a `404.html` (a copy of `index.html`, so refreshing an inner page works) and an empty `.nojekyll`.
+To deploy to GitHub Pages, publish the contents of `dist/` to the `gh-pages` branch, plus a `404.html` (a copy of `index.html`) and an empty `.nojekyll`.
 
-## Where things live
+## Project structure
 | Path | What it is |
 |---|---|
 | `src/app/` | One file per screen (Expo Router) |
-| `src/components/ui.tsx` | Reusable parts: buttons, fields, chips, cards, bottom nav, rows |
-| `src/constants/brand.ts` | Colours (light and dark), font, type scale, radii |
-| `src/data/calc.ts` | Totals, budget maths, validation, sample data |
+| `src/components/ui.tsx` | Buttons, fields, chips, cards, bottom navigation |
+| `src/constants/brand.ts` | Colours, font, type scale, radii |
+| `src/data/calc.ts` | Totals, budget maths, currency and date logic |
 | `src/store/store.tsx` | App state, saved with AsyncStorage |
-| `BRIEF.md` | The Lab 8 brief: flows, screen mapping, rules |
-
-## Notes
-- Data is stored only on the device (localStorage on web). A new user starts empty; **Settings → Load demo data** fills in the Figma sample data.
-- Dashboard figures are for the current month (the balance is all-time). Statistics and Budget can show any month.
-- Amounts are entered and shown in the selected currency and stored in IQD. USD uses a fixed demo rate (1 USD = 1,310 IQD).

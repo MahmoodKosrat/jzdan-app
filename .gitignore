@@ -44,3 +44,8 @@ example
 
 # coursework evidence: contains peer evaluation material, keep it out of the public repo
 report-evidence/
+
+# local tooling and working notes
+.claude/
+AGENTS.md
+BRIEF.md
